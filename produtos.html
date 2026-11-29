@@ -6,6 +6,7 @@
     <title>Produtos - Adega</title>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/produtos.css">
+    <link rel="stylesheet" href="CSS/carrinho.css">
 </head>
 <body>
     <header>
@@ -26,6 +27,9 @@
         <h1>Nossos Vinhos</h1>
         <p>Conheça a seleção da nossa adega.</p>
 
+        <!-- Atalho para o carrinho - Leonardo -->
+        <a href="#carrinho" class="ir-carrinho">🛒 Ver carrinho (<span id="contador">0</span>)</a>
+
         <div class="grid-produtos">
 
             <article class="produto">
@@ -34,6 +38,8 @@
                 </div>
                 <h2>Vinho Tinto Special</h2>
                 <p>Tinto encorpado e marcante, com notas de frutas escuras e final longo. Ótimo com carnes e massas.</p>
+                <p class="preco">R$ 89,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(1)">Adicionar ao carrinho</button>
             </article>
 
             <article class="produto">
@@ -42,6 +48,8 @@
                 </div>
                 <h2>Vinho Vellari</h2>
                 <p>Reserva elegante e equilibrado, com taninos macios e aroma de frutas vermelhas maduras.</p>
+                <p class="preco">R$ 129,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(2)">Adicionar ao carrinho</button>
             </article>
 
             <article class="produto">
@@ -50,6 +58,8 @@
                 </div>
                 <h2>Vinho Montévia</h2>
                 <p>Envelhecido em barricas de carvalho, traz notas de especiarias e madeira. Ideal para ocasiões especiais.</p>
+                <p class="preco">R$ 159,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(3)">Adicionar ao carrinho</button>
             </article>
 
             <article class="produto">
@@ -58,6 +68,8 @@
                 </div>
                 <h2>Vinho Ravello</h2>
                 <p>Inspirado na Costa Amalfitana, é fresco e aromático, com leve toque cítrico. Combina com massas e frutos do mar.</p>
+                <p class="preco">R$ 99,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(4)">Adicionar ao carrinho</button>
             </article>
 
             <article class="produto">
@@ -66,6 +78,8 @@
                 </div>
                 <h2>Vinho Aurevín</h2>
                 <p>Dourado e delicado, com aromas de mel e frutas maduras. Perfeito para sobremesas e aperitivos.</p>
+                <p class="preco">R$ 119,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(5)">Adicionar ao carrinho</button>
             </article>
 
             <article class="produto">
@@ -74,13 +88,207 @@
                 </div>
                 <h2>Vinho Valdouro</h2>
                 <p>Suave e aveludado, de cor âmbar e sabor levemente adocicado. Uma ótima pedida para quem prefere vinhos mais doces.</p>
+                <p class="preco">R$ 79,90</p>
+                <button type="button" class="btn-adicionar" onclick="adicionar(6)">Adicionar ao carrinho</button>
             </article>
 
         </div>
     </div>
     <br>
 
+    <!-- CARRINHO DE COMPRAS - feito por Leonardo -->
+    <div class="container carrinho" id="carrinho">
+        <h1>🛒 Meu Carrinho</h1>
+
+        <div id="itens-carrinho"></div>
+
+        <div class="resumo-carrinho">
+            <p>Subtotal: <span id="subtotal">R$ 0,00</span></p>
+            <p>Desconto (10% a partir de R$ 200,00): <span id="desconto">R$ 0,00</span></p>
+            <p class="total">Total: <span id="total">R$ 0,00</span></p>
+        </div>
+
+        <div class="botoes-carrinho">
+            <button type="button" class="btn-limpar" onclick="limparCarrinho()">Limpar carrinho</button>
+            <button type="button" class="btn-finalizar" onclick="finalizarCompra()">Finalizar compra</button>
+        </div>
+    </div>
+
    <br>
+
+    <script>
+        // ===== CARRINHO DE COMPRAS - feito por Leonardo =====
+
+        // CADASTRO DOS PRODUTOS
+        const produtos = [
+            { id: 1, nome: "Vinho Tinto Special", preco: 89.90 },
+            { id: 2, nome: "Vinho Vellari", preco: 129.90 },
+            { id: 3, nome: "Vinho Montévia", preco: 159.90 },
+            { id: 4, nome: "Vinho Ravello", preco: 99.90 },
+            { id: 5, nome: "Vinho Aurevín", preco: 119.90 },
+            { id: 6, nome: "Vinho Valdouro", preco: 79.90 }
+        ];
+
+        // RECUPERAR O CARRINHO DO LOCALSTORAGE
+        let carrinho = [];
+        try {
+            carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+        } catch (erro) {
+            carrinho = [];
+        }
+
+        // FORMATAR EM REAIS
+        function moeda(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // ADICIONAR PRODUTO NO CARRINHO
+        function adicionar(id) {
+            let produto = produtos.find(function(p) {
+                return p.id === id;
+            });
+
+            let item = carrinho.find(function(p) {
+                return p.id === id;
+            });
+
+            if (item) {
+                item.quantidade++;
+            } else {
+                carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, quantidade: 1 });
+            }
+
+            salvarCarrinho();
+            mostrarCarrinho();
+        }
+
+        // SALVAR O CARRINHO NO NAVEGADOR
+        function salvarCarrinho() {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
+
+        // MOSTRAR O CARRINHO NA TELA
+        function mostrarCarrinho() {
+            let area = document.getElementById("itens-carrinho");
+            area.innerHTML = "";
+
+            let subtotalGeral = 0;
+            let quantidadeTotal = 0;
+
+            if (carrinho.length === 0) {
+                area.innerHTML = "<p class='carrinho-vazio'>Seu carrinho está vazio.</p>";
+            }
+
+            carrinho.forEach(function(item) {
+                let subtotal = item.preco * item.quantidade;
+                subtotalGeral += subtotal;
+                quantidadeTotal += item.quantidade;
+
+                area.innerHTML += `
+                    <div class="item-carrinho">
+                        <span class="item-nome">${item.nome}</span>
+                        <span class="item-preco">${moeda(item.preco)}</span>
+                        <div class="item-quantidade">
+                            <button type="button" onclick="alterarQuantidade(${item.id}, -1)">-</button>
+                            <span>${item.quantidade}</span>
+                            <button type="button" onclick="alterarQuantidade(${item.id}, 1)">+</button>
+                        </div>
+                        <span class="item-subtotal">${moeda(subtotal)}</span>
+                        <button type="button" class="btn-remover" onclick="remover(${item.id})">Remover</button>
+                    </div>
+                `;
+            });
+
+            let valorDesconto = 0;
+            if (subtotalGeral >= 200) {
+                valorDesconto = subtotalGeral * 0.10;
+            }
+            let totalFinal = subtotalGeral - valorDesconto;
+
+            document.getElementById("subtotal").textContent = moeda(subtotalGeral);
+            document.getElementById("desconto").textContent = "- " + moeda(valorDesconto);
+            document.getElementById("total").textContent = moeda(totalFinal);
+            document.getElementById("contador").textContent = quantidadeTotal;
+        }
+
+        // AUMENTAR OU DIMINUIR A QUANTIDADE
+        function alterarQuantidade(id, valor) {
+            let item = carrinho.find(function(p) {
+                return p.id === id;
+            });
+
+            item.quantidade += valor;
+
+            if (item.quantidade <= 0) {
+                remover(id);
+                return;
+            }
+
+            salvarCarrinho();
+            mostrarCarrinho();
+        }
+
+        // REMOVER PRODUTO DO CARRINHO
+        function remover(id) {
+            carrinho = carrinho.filter(function(item) {
+                return item.id !== id;
+            });
+
+            salvarCarrinho();
+            mostrarCarrinho();
+        }
+
+        // LIMPAR O CARRINHO
+        function limparCarrinho() {
+            if (carrinho.length === 0) {
+                alert("O carrinho já está vazio!");
+                return;
+            }
+
+            if (confirm("Deseja realmente limpar o carrinho?")) {
+                carrinho = [];
+                salvarCarrinho();
+                mostrarCarrinho();
+            }
+        }
+
+        // FINALIZAR A COMPRA (RESUMO DO PEDIDO)
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert("Adicione produtos antes de finalizar!");
+                return;
+            }
+
+            let subtotalGeral = 0;
+            let resumo = "RESUMO DO PEDIDO\n\n";
+
+            carrinho.forEach(function(item) {
+                let subtotal = item.preco * item.quantidade;
+                subtotalGeral += subtotal;
+                resumo += item.quantidade + "x " + item.nome + " = " + moeda(subtotal) + "\n";
+            });
+
+            let valorDesconto = 0;
+            if (subtotalGeral >= 200) {
+                valorDesconto = subtotalGeral * 0.10;
+            }
+            let totalFinal = subtotalGeral - valorDesconto;
+
+            resumo += "\nSubtotal: " + moeda(subtotalGeral);
+            resumo += "\nDesconto: " + moeda(valorDesconto);
+            resumo += "\nTotal: " + moeda(totalFinal);
+
+            if (confirm(resumo + "\n\nDeseja confirmar a compra?")) {
+                alert("Compra finalizada com sucesso!\nObrigado por comprar na Monte Dourado!");
+                carrinho = [];
+                salvarCarrinho();
+                mostrarCarrinho();
+            }
+        }
+
+        // INICIALIZAR O SISTEMA
+        mostrarCarrinho();
+    </script>
 </body>
     <body>
     <footer>

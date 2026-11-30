@@ -213,6 +213,12 @@
     background-color: #300355;
 }
 
+/* ===== FONTE IGUAL A DO MENU ===== */
+
+.container, .container *, .container button {
+    font-family: "Times New Roman", serif;
+}
+
 /* ===== CELULAR E TABLET ===== */
 
 @media (max-width: 900px) {

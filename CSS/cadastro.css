@@ -48,7 +48,11 @@
     margin: 12px auto 0;
     padding: 15px 10px;
     background-color: #f7f1f3;
-    border-left: 4px solid #58111a;
     border-radius: 5px;
     text-align: left;
+}
+
+/* Fonte igual a do menu */
+.container, .container *, .container label, .container button {
+    font-family: "Times New Roman", serif;
 }

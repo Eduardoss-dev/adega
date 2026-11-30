@@ -1,0 +1,54 @@
+/* Cadastro - Eduardo */
+
+.form-cadastro {
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.form-cadastro label {
+    display: block;
+    margin: 16px 0 7px;
+    font-family: Arial;
+    font-weight: bold;
+    color: #58111a;
+}
+
+.form-cadastro input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #58111a;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.form-cadastro button, .botao-voltar {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 24px auto 0;
+    padding: 14px;
+    background-color: #300355;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    text-align: center;
+    font-family: Arial;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-cadastro button:hover, .botao-voltar:hover {
+    background-color: #58111a;
+    color: white;
+}
+
+.dados p {
+    max-width: 450px;
+    margin: 12px auto 0;
+    padding: 15px 10px;
+    background-color: #f7f1f3;
+    border-left: 4px solid #58111a;
+    border-radius: 5px;
+    text-align: left;
+}

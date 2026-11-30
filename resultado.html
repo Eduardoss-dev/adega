@@ -1,0 +1,76 @@
+<!-- Eduardo - Resultado do Cadastro -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/cadastro.css">
+    <title>Resultado - Monte Dourado</title>
+</head>
+<body>
+<header>
+    <figure>
+        <img id="imagem-topo" src="Img/logo.png" alt="Logo da Monte Dourado">
+    </figure>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="noticias.html">Notícias</a>
+        <a href="produtos.html">Nossos Produtos</a>
+        <a href="servicos.html">Nossos Serviços</a>
+        <a href="portifolio.html">Sobre Nós</a>
+        <a href="cadastro.html">Cadastro</a>
+    </nav>
+</header>
+<br>
+<div class="container">
+    <h1 id="titulo">Dados do Cadastro</h1>
+
+    <div class="dados">
+        <p id="nome"></p>
+        <p id="idade"></p>
+        <p id="email"></p>
+        <p id="cidade"></p>
+    </div>
+
+    <a href="cadastro.html" class="botao-voltar">Voltar para o cadastro</a>
+</div>
+<br>
+<footer>
+    <br>
+    <p>Tradição, qualidade e experiências que ficam na memória.</p>
+    <br>
+    <h4 id="roda">Contato</h4>
+
+    <p>E-mail: contato@montedourado.com</p>
+    <p>WhatsApp: (11) 97541-3812</p>
+    <p>Horário: Segunda a Sábado, das 9h às 18h</p>
+    <br>
+
+    <h4 id="roda">Desenvolvido por:</h4>
+
+    <p>Leonardo Oliveira</p>
+    <p>Cauã Beserra Vieira</p>
+    <p>Eduardo Souza</p>
+    <p>Jackson Felipe Silva</p>
+    <br>
+    <h5>© 2026 Monte Dourado. Todos os direitos reservados.</h5>
+</footer>
+
+<script>
+    // RESULTADO DO CADASTRO - feito por Eduardo
+
+    // RECUPERAR OS DADOS DO NAVEGADOR
+    let nome = localStorage.getItem("nome");
+    let idade = localStorage.getItem("idade");
+    let email = localStorage.getItem("email");
+    let cidade = localStorage.getItem("cidade");
+
+    // MOSTRAR NA PÁGINA
+    document.getElementById("nome").textContent = "Nome: " + nome;
+    document.getElementById("idade").textContent = "Idade: " + idade + " anos";
+    document.getElementById("email").textContent = "E-mail: " + email;
+    document.getElementById("cidade").textContent = "Cidade: " + cidade;
+</script>
+</body>
+</html>
